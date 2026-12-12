@@ -1,5 +1,7 @@
 package com.agroflow.irrigation.platform.u201914367.shared.application.result;
 
+import org.jspecify.annotations.NullMarked;
+
 import java.util.Optional;
 import java.util.function.Function;
 
