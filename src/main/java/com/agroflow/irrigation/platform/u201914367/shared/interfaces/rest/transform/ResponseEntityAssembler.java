@@ -1,8 +1,7 @@
 package com.agroflow.irrigation.platform.u201914367.shared.interfaces.rest.transform;
 
-import com.base.platform.u201914367.shared.application.result.ApplicationError;
-import com.base.platform.u201914367.shared.application.result.Result;
-import com.base.platform.u201914367.shared.interfaces.rest.transform.ProblemDetailFromApplicationErrorAssembler;
+import com.agroflow.irrigation.platform.u201914367.shared.application.result.ApplicationError;
+import com.agroflow.irrigation.platform.u201914367.shared.application.result.Result;
 import org.jspecify.annotations.NullMarked;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;

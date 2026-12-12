@@ -9,5 +9,8 @@ public enum OrderStatus {
     CANCELLED,
     REJECTED;
 
+    public static OrderStatus fromString(String value){
+        return OrderStatus.valueOf(value.toUpperCase());
+    }
 
 }

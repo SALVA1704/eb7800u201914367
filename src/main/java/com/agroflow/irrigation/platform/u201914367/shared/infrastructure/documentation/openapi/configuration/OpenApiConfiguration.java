@@ -48,15 +48,12 @@ public class OpenApiConfiguration {
                         .description(this.applicationDescription)
                         .version(this.applicationVersion)
                         .contact(new Contact()
-                                .name("Base Platform Support")
-                                .email("support@base-platform.com")
-                                .url("https://base-platform.com/support"))
+                                .name("Agro Flow Irrigation "))
                         .license(new License()
                                 .name("Apache 2.0")
                                 .url("https://www.apache.org/licenses/LICENSE-2.0.html")))
                 .externalDocs(new ExternalDocumentation()
-                        .description("Base Platform Documentation")
-                        .url("https://base-platform.com/docs"));
+                        .description("AgroFlow Irrigation docs"));
 
         // Add server configurations
         openApi.servers(List.of(
@@ -64,10 +61,10 @@ public class OpenApiConfiguration {
                         .url("http://localhost:8080")
                         .description("Local Development Environment"),
                 new Server()
-                        .url("https://staging-api.base-platform.com")
+                        .url("https://staging-api.agroflow.com")
                         .description("Staging Environment"),
                 new Server()
-                        .url("https://api.base-platform.com")
+                        .url("https://api.agroflow.com")
                         .description("Production Environment")
         ));
 

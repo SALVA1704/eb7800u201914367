@@ -3,10 +3,11 @@ package com.agroflow.irrigation.platform.u201914367.irrigation.application.inter
 import com.agroflow.irrigation.platform.u201914367.irrigation.application.commands.CreateSupplyOrderCommand;
 import com.agroflow.irrigation.platform.u201914367.irrigation.application.commandservices.SupplyOrderCommandService;
 import com.agroflow.irrigation.platform.u201914367.irrigation.domain.model.aggregates.SupplyOrder;
+import com.agroflow.irrigation.platform.u201914367.irrigation.domain.model.valueobjects.OrderStatus;
 import com.agroflow.irrigation.platform.u201914367.irrigation.domain.repositories.SupplyOrderRepository;
 import com.agroflow.irrigation.platform.u201914367.irrigation.domain.repositories.WaterStationRepository;
+import com.agroflow.irrigation.platform.u201914367.shared.application.result.ApplicationError;
 import com.agroflow.irrigation.platform.u201914367.shared.application.result.Result;
-import com.base.platform.u201914367.shared.application.result.ApplicationError;
 import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -44,7 +45,7 @@ public class SupplyOrderCommandServiceImpl implements SupplyOrderCommandService 
                     "available volume", "volume is not enough"));
         }
         var supplyOrder = SupplyOrder.create(command.stationId(), command.farmCode(),
-                command.requestedVolume(), command.requestedAt());
+                command.requestedVolume(), OrderStatus.PENDING, command.requestedAt());
         try {
             var savedSupplyOrder = supplyOrderRepository.save(supplyOrder);
             return Result.success(savedSupplyOrder);

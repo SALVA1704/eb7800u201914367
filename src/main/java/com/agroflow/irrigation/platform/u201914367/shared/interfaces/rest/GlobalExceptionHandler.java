@@ -1,12 +1,14 @@
 package com.agroflow.irrigation.platform.u201914367.shared.interfaces.rest;
 
-import com.base.platform.u201914367.shared.application.result.ApplicationError;
-import com.base.platform.u201914367.shared.interfaces.rest.transform.ProblemDetailFromApplicationErrorAssembler;
+import com.agroflow.irrigation.platform.u201914367.shared.application.result.ApplicationError;
+import com.agroflow.irrigation.platform.u201914367.shared.interfaces.rest.transform.ProblemDetailFromApplicationErrorAssembler;
 import org.jspecify.annotations.NullMarked;
 import org.springframework.context.i18n.LocaleContextHolder;
+import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -77,6 +79,31 @@ public class GlobalExceptionHandler {
                 resolveMessageOrDefault("validation.request.argument", "request-argument"),
                 ex.getMessage() != null ? ex.getMessage() : resolveMessageOrDefault("validation.request.failed", "Request validation failed")
         );
+        return ProblemDetailFromApplicationErrorAssembler.toResponseFromApplicationError(applicationError);
+    }
+
+    /**
+     * Handles request bodies that cannot be read: malformed JSON, a wrong type or a date that is not
+     * yyyy-MM-dd HH:mm:ss. Without this handler they would fall into the 500 handler.
+     *
+     * @param ex the exception thrown while reading the request body
+     * @return error response with BAD_REQUEST status
+     */
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<ProblemDetail> handleHttpMessageNotReadable(HttpMessageNotReadableException ex) {
+        var applicationError = ApplicationError.validationError("request-body", "validation.request.body.unreadable");
+        return ProblemDetailFromApplicationErrorAssembler.toResponseFromApplicationError(applicationError);
+    }
+
+    /**
+     * Handles optimistic locking conflicts that were not handled by a service (for example, at commit time).
+     *
+     * @param ex the optimistic locking exception
+     * @return error response with CONFLICT status
+     */
+    @ExceptionHandler(OptimisticLockingFailureException.class)
+    public ResponseEntity<ProblemDetail> handleOptimisticLockingFailure(OptimisticLockingFailureException ex) {
+        var applicationError = ApplicationError.conflict("concurrent-update", "error.concurrency.conflict");
         return ProblemDetailFromApplicationErrorAssembler.toResponseFromApplicationError(applicationError);
     }
 

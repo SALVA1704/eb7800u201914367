@@ -1,4 +1,4 @@
-package com.base.platform.u201914367.shared.application.result;
+package com.agroflow.irrigation.platform.u201914367.shared.application.result;
 
 import org.jspecify.annotations.NullMarked;
 

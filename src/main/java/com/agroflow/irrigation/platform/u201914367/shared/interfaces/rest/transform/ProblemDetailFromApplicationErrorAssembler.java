@@ -1,6 +1,6 @@
 package com.agroflow.irrigation.platform.u201914367.shared.interfaces.rest.transform;
 
-import com.base.platform.u201914367.shared.application.result.ApplicationError;
+import com.agroflow.irrigation.platform.u201914367.shared.application.result.ApplicationError;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import org.springframework.context.i18n.LocaleContextHolder;
@@ -42,9 +42,14 @@ public final class ProblemDetailFromApplicationErrorAssembler {
         problemDetail.setTitle(toProblemTitle(error.code(), status));
         problemDetail.setProperty("code", error.code());
 
+        // details may be an i18n key of messages.properties; if it is not a key, it is used as is
+        @Nullable String localizedDetails = null;
         if (error.details() != null && !error.details().isBlank()) {
-            problemDetail.setProperty("details", error.details());
+            localizedDetails = toLocalizedMessageWithFallback(error.details(), error.details());
+            problemDetail.setProperty("details", localizedDetails);
         }
+        // message: the most specific localized text, like {"status": 409, "message": "..."} in the statement
+        problemDetail.setProperty("message", localizedDetails != null ? localizedDetails : localizedMessage);
 
         return problemDetail;
     }

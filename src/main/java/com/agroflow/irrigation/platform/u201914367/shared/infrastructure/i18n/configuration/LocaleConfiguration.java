@@ -9,7 +9,8 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Configures locale resolution for REST requests.
+ * Configures locale resolution for REST requests from the Accept-Language header.
+ * Supported: en, en-US, es and es-PE. English is the default.
  */
 @Configuration
 public class LocaleConfiguration {
@@ -18,7 +19,8 @@ public class LocaleConfiguration {
     public LocaleResolver localeResolver() {
         var resolver = new AcceptHeaderLocaleResolver();
         resolver.setDefaultLocale(Locale.ENGLISH);
-        resolver.setSupportedLocales(List.of(Locale.ENGLISH, Locale.forLanguageTag("es")));
+        resolver.setSupportedLocales(List.of(Locale.ENGLISH, Locale.US,
+                Locale.forLanguageTag("es"), Locale.forLanguageTag("es-PE")));
         return resolver;
     }
 }
