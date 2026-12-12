@@ -1,6 +1,6 @@
 package com.agroflow.irrigation.platform.u201914367.shared.infrastructure.events;
 
-import com.base.platform.u201914367.shared.domain.model.aggregates.AbstractDomainAggregateRoot;
+import com.agroflow.irrigation.platform.u201914367.shared.domain.model.aggregates.AbstractDomainAggregateRoot;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import org.springframework.context.ApplicationEventPublisher;
