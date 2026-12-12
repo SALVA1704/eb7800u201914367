@@ -30,7 +30,7 @@ public class WaterStationsController {
 
     @GetMapping
     @Operation(summary = "Get all water stations",
-            description = "Returns every water station with its activeOrderId (also when it is null) and its calculated stationStatus.")
+            description = "Returns all water stations")
     @ApiResponses(@ApiResponse(responseCode = "200", description = "List of water stations"))
     public ResponseEntity<List<WaterStationResource>> getAllWaterStations() {
         var waterStations = waterStationQueryService.handle(new GetAllWaterStationsQuery());

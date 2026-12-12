@@ -31,13 +31,13 @@ public class SupplyOrdersController {
 
     @PostMapping
     @Operation(summary = "Register a supply order",
-            description = "Registers a PENDING supply order, reserves the requested volume of the water station and occupies its dispatch point.")
+            description = "Register supply orders")
     @ApiResponses({
-            @ApiResponse(responseCode = "201", description = "Supply order registered"),
-            @ApiResponse(responseCode = "400", description = "Invalid data, including a future requestedAt or a non-positive volume"),
-            @ApiResponse(responseCode = "404", description = "The water station does not exist"),
-            @ApiResponse(responseCode = "409", description = "The water station is not available, or a concurrent request reserved it first"),
-            @ApiResponse(responseCode = "422", description = "Different unit or not enough available volume")})
+            @ApiResponse(responseCode = "201"),
+            @ApiResponse(responseCode = "400"),
+            @ApiResponse(responseCode = "404"),
+            @ApiResponse(responseCode = "409"),
+            @ApiResponse(responseCode = "422")})
     public ResponseEntity<?> createSupplyOrder(@RequestBody CreateSupplyOrderResource resource) {
         var command = CreateSupplyOrderCommandFromResourceAssembler.toCommandFromResource(resource);
         var result = supplyOrderCommandService.handle(command);

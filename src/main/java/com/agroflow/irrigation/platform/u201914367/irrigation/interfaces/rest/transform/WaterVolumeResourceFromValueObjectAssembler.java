@@ -1,7 +1,8 @@
 package com.agroflow.irrigation.platform.u201914367.irrigation.interfaces.rest.transform;
 
+import com.agroflow.irrigation.platform.u201914367.irrigation.domain.model.valueobjects.WaterVolume;
 import com.agroflow.irrigation.platform.u201914367.irrigation.interfaces.rest.resources.WaterVolumeResource;
-import com.agroflow.irrigation.platform.u201914367.shared.domain.model.valueobjects.WaterVolume;
+
 
 public class WaterVolumeResourceFromValueObjectAssembler {
 

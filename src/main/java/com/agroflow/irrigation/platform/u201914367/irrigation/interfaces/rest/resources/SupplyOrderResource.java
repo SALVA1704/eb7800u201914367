@@ -13,7 +13,7 @@ public record SupplyOrderResource(
         String farmCode,
         WaterVolumeResource requestedVolume,
         @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-        @Schema(type = "string", example = "2026-12-01 07:00:00")
+        @Schema(type = "string")
         LocalDateTime requestedAt,
         String orderStatus) {
 }
